@@ -12,13 +12,13 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import java.util.ArrayList;
 
-// الشاشة الرئيسية للتطبيق: تعرض قائمة الخبراء وتتيح تصفيتهم حسب التوفر
+// affiche liste d'expert
 public class MainActivity extends AppCompatActivity {
 
     private CheckBox cbDisponibles;
     private ListView lvExperts;
 
-    // قائمة تحتوي على جميع الخبراء، وقائمة ثانية للعرض والتصفية
+
     private ArrayList<Expert> tousLesExperts;
     private ArrayList<Expert> expertsAffiches;
     private ExpertAdapter adapter;
@@ -28,22 +28,18 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        // ربط مكونات الواجهة باستعمال الـ IDs الخاصة بك
         cbDisponibles = findViewById(R.id.filtreDispo);
         lvExperts = findViewById(R.id.listeExpert);
 
-        // تهيئة القوائم وتعبئة بيانات 12 خبيراً
+        // remplir 12 experts
         tousLesExperts = new ArrayList<>();
         remplirListeExperts();
 
-        // في البداية نعرض جميع الخبراء
         expertsAffiches = new ArrayList<>(tousLesExperts);
 
-        // إنشاء المحول وربطه بالقائمة
         adapter = new ExpertAdapter(this, expertsAffiches);
         lvExperts.setAdapter(adapter);
 
-        // برمجة التصفية عند تغيير حالة خانة الاختيار دون إنشاء محول جديد
         cbDisponibles.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
             @Override
             public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
@@ -51,16 +47,16 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
-        // الانتقال إلى شاشة التفاصيل عند الضغط على خبير (Explicit Intent)
+        // ki yenzel 3al expert nemchew ll fiche mte3ou (Explicit Intent)
         lvExperts.setOnItemClickListener(new AdapterView.OnItemClickListener() {
             @Override
             public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
                 Expert expertSelectionne = expertsAffiches.get(position);
-                // نبحث عن الترتيب الحقيقي للخبير داخل القائمة الأصلية المكونة من 12 خبيراً
+                // on cherche le rang d'expert dans les 12 expert
                 int positionReelle = tousLesExperts.indexOf(expertSelectionne) + 1;
 
                 Intent intent = new Intent(MainActivity.this, DetailActivity.class);
-                // إرسال جميع البيانات بمفاتيح تبدأ بـ RS_ حسب تعليمات الأستاذ
+                // naba3thou les donner lkol b RS
                 intent.putExtra("RS_NOM", expertSelectionne.getNom());
                 intent.putExtra("RS_SPECIALITE", expertSelectionne.getSpecialite());
                 intent.putExtra("RS_TARIF", expertSelectionne.getTarifHoraire());
@@ -77,7 +73,6 @@ public class MainActivity extends AppCompatActivity {
         });
     }
 
-    // دالة لتحديث القائمة المعروضة دون إعادة إنشاء الـ Adapter
     private void filtrerExperts(boolean uniquementDisponibles) {
         expertsAffiches.clear();
         for (Expert e : tousLesExperts) {
@@ -88,7 +83,7 @@ public class MainActivity extends AppCompatActivity {
         adapter.notifyDataSetChanged();
     }
 
-    // تعبئة قائمة تضم 12 خبيراً في اختصاصات متنوعة بإحداثيات حقيقية في تونس
+    // 3abina liste b 12 experts fi tunis
     private void remplirListeExperts() {
         tousLesExperts.add(new Expert("Ahmed Ben Ali", "Électricien", 45.0, "20111222", "ahmed.elec@email.tn", 36.8065, 10.1815, true, android.R.drawable.ic_menu_manage));
         tousLesExperts.add(new Expert("Sami Trabelsi", "Plombier", 40.0, "21333444", "sami.plombier@email.tn", 36.8189, 10.1658, true, android.R.drawable.ic_menu_compass));
