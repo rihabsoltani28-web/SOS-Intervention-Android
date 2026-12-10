@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F8FAFC">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Fiche d'intervention"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:textColor="#0F172A"
+            android:layout_marginBottom="16dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="#FFFFFF"
+            android:padding="16dp"
+            android:layout_marginBottom="20dp">
+
+            <TextView
+                android:id="@+id/Nom"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Nom"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:textColor="#1E293B" />
+
+            <TextView
+                android:id="@+id/Specialite"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Spécialité"
+                android:textSize="16sp"
+                android:textColor="#2563EB"
+                android:layout_marginTop="4dp" />
+
+            <TextView
+                android:id="@+id/Dispo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Disponible"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:layout_marginTop="8dp" />
+
+            <TextView
+                android:id="@+id/Tarif"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Tarif : 40 DT/h"
+                android:textSize="15sp"
+                android:textColor="#334155"
+                android:layout_marginTop="10dp" />
+
+            <TextView
+                android:id="@+id/Tel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Téléphone : 20111222"
+                android:textSize="15sp"
+                android:textColor="#334155"
+                android:layout_marginTop="6dp" />
+
+            <TextView
+                android:id="@+id/Email"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Email : expert@email.tn"
+                android:textSize="15sp"
+                android:textColor="#334155"
+                android:layout_marginTop="6dp" />
+
+            <TextView
+                android:id="@+id/Position"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Intervenant n°1 sur 12"
+                android:textSize="14sp"
+                android:textStyle="italic"
+                android:textColor="#64748B"
+                android:layout_marginTop="10dp" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnAppeler"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Appeler"
+            android:backgroundTint="#16A34A"
+            android:textColor="#FFFFFF"
+            android:layout_marginBottom="10dp" />
+
+        <Button
+            android:id="@+id/btnLocaliser"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Localiser"
+            android:backgroundTint="#2563EB"
+            android:textColor="#FFFFFF"
+            android:layout_marginBottom="10dp" />
+
+        <Button
+            android:id="@+id/btnDevis"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Demander un devis"
+            android:backgroundTint="#EA580C"
+            android:textColor="#FFFFFF" />
+
+    </LinearLayout>
+</ScrollView>
