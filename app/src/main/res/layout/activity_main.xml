@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#F8FAFC"
+    android:padding="16dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="SOS Intervention"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:textColor="#0F172A"
+        android:layout_marginBottom="8dp" />
+
+    <!-- filtre pour les expert -->
+    <CheckBox
+        android:id="@+id/filtreDispo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Afficher uniquement les disponibles"
+        android:textSize="15sp"
+        android:textColor="#334155"
+        android:layout_marginBottom="12dp" />
+
+    <!--liste des expert -->
+    <ListView
+        android:id="@+id/listeExpert"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:divider="#E2E8F0"
+        android:dividerHeight="1dp" />
+
+</LinearLayout>
